@@ -8,7 +8,7 @@ const routes = require('./routes');
 const app = express();
 
 // Middleware
-const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173,http://localhost:3000')
+const allowedOrigins = (process.env.FRONTEND_URL || 'https://group12-xjxs.onrender.com')
   .split(',')
   .map((origin) => origin.trim());
 app.use(cors({

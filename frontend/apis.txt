@@ -1,0 +1,76 @@
+NACOS App API Endpoints
+
+1. Announcements
+Endpoint: https//:hoppe.com.ng/php/announcement.php
+Methods:
+- GET — List all announcements
+  - Returns: Array of { id, content, created_at }
+- POST — Add a new announcement
+  - Body: { "content": "..." } (JSON)
+- DELETE — Delete an announcement
+  - Query: id (announcement id)
+
+2. News
+Endpoint: https//:hoppe.com.ng/php/news_page.php
+Methods:
+- GET — List news (with pagination and optional category)
+  - Query: page, limit, category
+  - Returns: { totalNews, news: [ ... ], currentPage, perPage, totalPages }
+- POST — Add news (admin only)
+  - Form: title, content, category, image_url (optional)
+
+3. PDFs
+Endpoint: https//:hoppe.com.ng/php/pdfs.php
+Methods:
+- GET — List PDFs (with pagination and filters)
+  - Query: page, limit, department, semester, search
+  - Returns: Array of { id, title, department, level, semester, file_path, uploadedBy, created_at }
+
+4. Past Questions
+Endpoint:https//:hoppe.com.ng/php/pastQuestion.php
+Methods:
+- GET — List past questions (with pagination and filters)
+  - Query: action=past-questions, page, limit, department, semester
+  - Returns: { questions: [ ... ], currentPage, perPage, totalPages, total }
+- GET — List all (no pagination)
+  - Query: action=list
+- DELETE — Delete a past question
+  - Query: id
+- PUT — Update approval status
+  - Body: id, status
+
+5. UTME
+Endpoint: https//:hoppe.com.ng/php/utme.php
+Methods:
+- GET — Departments: action=departments
+- GET — Semesters: action=semesters
+- GET — Sessions: action=sessions
+- GET — User info: action=user_info&email=...
+- GET — Past UTME: action=past-utme&page=1&limit=10&session=...
+  - Returns: { questions: [ ... ], currentPage, perPage, totalPages, total }
+- POST — Upload past UTME
+  - Form: title, department, session, userEmail, images[] (files)
+
+6. Uploads
+Endpoint: https//:hoppe.com.ng/php/upload.php
+Methods:
+- POST — Upload PDF
+  - Query: action=pdf
+  - Form: title, department, level, semester, uploadedBy, file (PDF)
+- POST — Upload Past Question
+  - Query: action=past_question
+  - Form: title, department, level, semester, userEmail, images[] (files)
+- POST — Upload Past UTME
+  - Query: action=past_utme
+  - Form: title, department, session, userEmail, images[] (files)
+
+
+7. Auth
+Endpoints:
+- https//:hoppe.com.ng/php/login.php — POST { email, password } (JSON)
+- https//:hoppe.com.ng/php/signup.php — POST { name, email, password, regNo, year, department } (JSON)
+- https//:hoppe.com.ng/php/forget_password.php — POST { email } (JSON)
+- https//:hoppe.com.ng/php/verify_otp.php — POST { email, otp } (JSON)
+- https//:hoppe.com.ng/php/reset_password.php — POST { email, newPassword, otp } (JSON)
+
+Note: All endpoints return JSON. For file uploads, use multipart/form-data.

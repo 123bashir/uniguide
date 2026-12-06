@@ -1,0 +1,63 @@
+.programs-section {
+  padding: 48px 40px 24px 40px;
+  background: #faf9f6;
+}
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #1976d2;
+  text-align: center;
+}
+.programs-cards {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.program-card {
+  background: #fff;
+  border-radius: 25px;         /* Rounded corners on all sides */
+  border-bottom: 4px solid red; /* Only bottom border is colored */
+  padding: 28px 20px;
+  min-width: 180px;
+  max-width: 260px;
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.program-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.program-icon {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+  color: #1976d2;
+}
+.program-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #181818;
+}
+.program-desc {
+  font-size: 1rem;
+  color: #444;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .programs-section {
+    padding: 24px 8px 12px 8px;
+  }
+  .programs-cards {
+    flex-direction: column;
+    gap: 16px;
+  }
+} 

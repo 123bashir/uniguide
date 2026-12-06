@@ -1,0 +1,58 @@
+.contrast-toggle {
+  background: #fff;
+  color: #1976d2;
+  border: 2px solid #1976d2;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 12px;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+}
+.contrast-toggle.active {
+  background: #181818;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+body.high-contrast, .high-contrast .App {
+  background: #181818 !important;
+  color: #fff !important;
+}
+body.high-contrast .header,
+body.high-contrast .navbar,
+body.high-contrast .footer,
+body.high-contrast .news-section,
+body.high-contrast .programs-section,
+body.high-contrast .contact-section {
+  background: #181818 !important;
+  color: #fff !important;
+  border-color: #fff !important;
+}
+body.high-contrast .header-btn,
+body.high-contrast .navbar-link,
+body.high-contrast .footer-links a,
+body.high-contrast .contrast-toggle {
+  background: #181818 !important;
+  color: #fff !important;
+  border-color: #fff !important;
+}
+body.high-contrast .header-btn.filled,
+body.high-contrast .hero-btn.filled,
+body.high-contrast .contact-form button {
+  background: #fff !important;
+  color: #181818 !important;
+}
+body.high-contrast .news-card,
+body.high-contrast .program-card {
+  background: #222 !important;
+  color: #fff !important;
+  border-color: #fff !important;
+}
+body.high-contrast input,
+body.high-contrast textarea {
+  background: #222 !important;
+  color: #fff !important;
+  border-color: #fff !important;
+} 
